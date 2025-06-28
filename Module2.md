@@ -1,3 +1,3 @@
 Content:
-1)Amplitude Envelope
+1)[Amplitude Envelope](https://github.com/igheyas/AudioTutorial/wiki/Amplitude-Envelope)
 2)RMS Energy Window
