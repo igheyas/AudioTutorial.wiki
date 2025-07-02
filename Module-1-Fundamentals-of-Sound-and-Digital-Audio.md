@@ -16,5 +16,6 @@
 ![image](https://github.com/user-attachments/assets/590b67d6-5dab-4735-a843-1f14d5975685)
 ![image](https://github.com/user-attachments/assets/0d77036d-f8f3-4705-a7f0-5e42df2bdedb)
 ![image](https://github.com/user-attachments/assets/b0b8201f-aa58-4fc9-af9f-54673eba02e3)
+[For more information about the quantisation, please visit the link]()
 ![image](https://github.com/user-attachments/assets/1a0887fe-3523-4a25-bafa-df76b2ba4c22)
 
