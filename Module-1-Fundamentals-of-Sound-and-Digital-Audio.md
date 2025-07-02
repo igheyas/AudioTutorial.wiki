@@ -8,7 +8,7 @@
 ![image](https://github.com/user-attachments/assets/7ab351a8-a319-4433-9b14-c6a7b3a1e281)
 ![image](https://github.com/user-attachments/assets/434f9822-8426-4a36-8d2b-2984aaa3d1f0)
 ![image](https://github.com/user-attachments/assets/497bcabd-a019-4478-8b38-f3beddd63b0c)
-For more information about the Sobel operator, please visit the link(https://github.com/igheyas/AudioTutorial/wiki/RMS-Energy-Window)
+[For more information about the RMS Sound Pressure, please visit the link](https://github.com/igheyas/AudioTutorial/wiki/RMS-Energy-Window)
 
 ![image](https://github.com/user-attachments/assets/8ef8ef03-7b16-430f-9169-96a16828c641)
 ![image](https://github.com/user-attachments/assets/06056720-7b9a-4138-9d9d-a3afaeb06897)
