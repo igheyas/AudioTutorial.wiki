@@ -139,4 +139,56 @@ So, in order:
 
 3. Mask‑estimation network comes after fusion of those two streams and actually performs the enhancement/separation via the masks it predicts.
 
+---
+# Mask Estimation Network
+The mask‑estimation network is not just a vanilla multilayer perceptron (MLP). Instead, it’s a small convolutional (and sometimes recurrent) model that preserves the two‑dimensional structure of the spectrogram and produces a time–frequency “filter” (the mask) you apply to your noisy audio. Here’s roughly how it’s built and how it works:
 
+1. Input shape
+– After the audio and visual front‑ends, you end up with a tensor of shape
+
+```text
+(batch_size, channels, freq_bins, time_frames)  
+
+```
+
+where “channels” is the sum of your audio‑encoder feature maps plus any visual features you’ve broadcast over time–frequency.
+
+2. Convolutional blocks
+– You pass that tensor through a few 2D convolutional layers.
+
+   - Conv2D kernels slide across frequency and time, learning to spot local patterns (“this patch looks like speech,” “that patch looks like noise”).
+
+   - Between each convolution you typically have a normalisation step (BatchNorm or LayerNorm) and a non‑linear activation (ReLU or LeakyReLU).
+
+   -  You might downsample once or twice (via strided conv or pooling) to increase the network’s receptive field without exploding its size, then upsample back to the original resolution so your output mask aligns with the original spectrogram.
+
+3. Skip or residual connections
+– To make the network compact yet effective, you often add
+
+   - Skip connections (à la U‑Net) that shuttle fine‑grained details from early layers straight to the last layers, or
+
+   - Residual blocks (ResNet‑style) so that each convolutional block only needs to learn a small “correction” on top of its input.
+These both help a small model learn richer mappings without getting stuck.
+
+4. Mask output layer
+– At the end, a final 1×1 convolution (i.e. a channel‑wise linear layer) reduces the feature‐map depth to one (for single‑speaker enhancement) or to N (for N‑speaker separation).
+– A Sigmoid activation squashes each output value into [0,1], giving you a soft “keep” weight for every time–frequency cell.
+
+5. How it works at inference
+
+  1. You feed in the fused audio–visual features.
+
+  2. The conv blocks compute inter‑dependencies across nearby frequencies and frames—“If you see a lip‑opening pattern here and speech‑like energy there, boost it.”
+
+  3. You get a mask of the same spectrogram size.
+
+  4. Multiply that mask element‑wise with your original noisy spectrogram.
+
+  5. Invert the STFT to recover a cleaned waveform (or multiple waveforms, one per speaker).
+
+## Why not an MLP?
+- MLPs flatten everything into one long vector, losing the local time–frequency structure that’s crucial for audio.
+
+- ConvNets exploit the fact that speech energy tends to form local patterns (formants, harmonics, bursts) which recur across time and frequency.
+
+By using a compact convolutional (and optionally residual/U‑Net) architecture, you get a small model that runs in milliseconds on an edge device yet still knows where and when to boost or suppress energy in the spectrogram.
