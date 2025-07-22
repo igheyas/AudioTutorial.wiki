@@ -92,6 +92,51 @@ Once both front‑ends have turned raw pixels and waveforms into neat little fea
 
 This tiny mask‑estimator is what actually produces the clean speech (by multiplying the mask with the noisy input) or separates overlapping voices (by producing multiple masks, one for each speaker).
 
+---
+Yes—they’re two distinct parts of the pipeline. Here’s the step‑by‑step flow in plain English:
 
+1. Capture Raw Inputs
+
+- Audio: grab a short snippet of the noisy microphone signal (e.g. 32 ms of waveform).
+
+- Video: grab the corresponding few frames of the speaker’s mouth region.
+
+2. Front‑end Encoding
+
+- 3D‑CNN (Visual Front‑end)
+
+   - You take your stack of mouth‑crop frames (say 5–10 in a row) and feed them into a small 3D‑convolutional network.
+
+   - This network learns to “compress” those raw pixels into a handful of numbers that describe lip movements over time (opening/closing, shape changes, etc.).
+
+- STFT + Audio Encoder
+
+   - You turn the audio snippet into a spectrogram (via a short‑time Fourier transform).
+
+   - You then pass that spectrogram through a tiny stack of 2D convolutions that learn to highlight speech‑like structures and suppress noise.
+
+3. Feature Fusion
+
+- You now have two feature vectors: one from the 3D‑CNN (visual) and one from the audio encoder.
+
+- You concatenate (or otherwise combine) them into a single, unified representation.
+
+4. Mask‑Estimation Network
+
+- This is a separate, compact neural sub‑model whose job is to look at the fused features and predict, for each time–frequency cell in your spectrogram, a “mask” value between 0 and 1.
+
+  - A high value (e.g. 0.9) means “this cell is almost entirely clean speech—keep it.”
+
+  - A low value (e.g. 0.1) means “this cell is mostly noise or another speaker—suppress it.”
+
+- You apply that mask element‑wise to your original noisy spectrogram and then invert the STFT to recover a denoised/separated waveform.
+
+So, in order:
+
+1. 3D‑CNN extracts visual features first (from video).
+
+2. Audio encoder extracts audio features (from the spectrogram).
+
+3. Mask‑estimation network comes after fusion of those two streams and actually performs the enhancement/separation via the masks it predicts.
 
 
