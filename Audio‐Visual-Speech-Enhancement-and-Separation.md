@@ -86,9 +86,9 @@ Once both front‑ends have turned raw pixels and waveforms into neat little fea
 
 - We call it compact because on an edge device you don’t have the luxury of huge, heavyweight models:
 
- - It only has a handful of layers and maybe a few thousand parameters.
+    - It only has a handful of layers and maybe a few thousand parameters.
 
- - It runs in milliseconds on a Raspberry Pi or Jetson Nano.
+    - It runs in milliseconds on a Raspberry Pi or Jetson Nano.
 
 This tiny mask‑estimator is what actually produces the clean speech (by multiplying the mask with the noisy input) or separates overlapping voices (by producing multiple masks, one for each speaker).
 
