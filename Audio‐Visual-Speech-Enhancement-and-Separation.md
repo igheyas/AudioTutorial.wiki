@@ -229,11 +229,55 @@ You don’t just slap two vectors end‑to‑end.
 You do align them on the time axis, broadcast the visual cues across frequency, and then concatenate channel‑wise so that every little patch of spectrogram carries its audio and video context into the mask network.
 
 
+---
+<img width="1718" height="700" alt="image" src="https://github.com/user-attachments/assets/707d958f-ffe3-4b51-aeb1-f6969d6f4b06" />
+<img width="1038" height="390" alt="image" src="https://github.com/user-attachments/assets/341ef88b-548e-4a47-99da-64fbe09791b2" />
+
+<img width="1150" height="858" alt="image" src="https://github.com/user-attachments/assets/64f684b8-0013-4c97-a08f-672704d9d7a4" />
+<img width="1730" height="742" alt="image" src="https://github.com/user-attachments/assets/0244ead9-cea3-42f3-9084-1bc51d05f0c4" />
+<img width="1536" height="880" alt="image" src="https://github.com/user-attachments/assets/4de54564-453c-41de-8b0e-df5668f26ef3" />
+<img width="1146" height="874" alt="image" src="https://github.com/user-attachments/assets/c1f8505e-c15b-4c75-a812-50409b890409" />
+<img width="1450" height="622" alt="image" src="https://github.com/user-attachments/assets/1fcc4302-f77e-45b4-8ff6-401d0b93fa34" />
+<img width="1518" height="600" alt="image" src="https://github.com/user-attachments/assets/e1c57237-bb8a-486f-8130-648b6f78e4ae" />
+<img width="1610" height="610" alt="image" src="https://github.com/user-attachments/assets/d49d9b29-3ccb-463f-b8a2-f3711eb0b4a1" />
+Key point: you never collapse time away or just glue two 1D vectors end‑to‑end—you keep the time & frequency axes intact, broadcast visual features over frequency, then concatenate channel‑wise so that every little spectrogram patch knows “here’s the audio energy, here’s the corresponding lip motion,” and the conv kernels can use both to predict the mask.
+
+---
+In audio signal processing, the word “channel” can mean two related things, depending on the context:
+
+Raw audio channels
+
+Think “mono” vs. “stereo.”
+
+Mono audio has 1 channel (one single waveform).
+
+Stereo has 2 channels (left and right speakers).
+
+If you record with a multi‑mic array (for beamforming, for instance), you might have 4, 8 or more separate microphone signals—each one is a “channel.”
+
+Each channel carries its own time‑series of amplitudes.
+
+Channels in a neural network feature map
+
+When we transform that raw waveform into a spectrogram and feed it through convolutional layers, the network produces many feature maps—each one we also call a “channel.”
+
+For example, after one conv layer you might have 16 channels of size (frequency × time). Each channel is like a “filter response” that highlights a different pattern (e.g. harmonic structure, noise bursts, transients).
+
+In our toy code above, we used 2 audio‑encoder channels simply because we chose a very small example—but in a real model you might have 32, 64 or more.
+
+How it shows up in our pipeline
+At input:
+
+We take a mono waveform (1 raw channel), compute its STFT, and because it’s complex‑valued we often split it into 2 channels (real part and imaginary part).
+
+After the audio encoder:
+
+A few 2D‑convolutions over that (real + imag) spectrogram might expand you to, say, 32 feature channels.
+
+Alongside that, your visual encoder gives you, for each time frame, another vector of visual feature channels.
+
+You concatenate all those channels together (audio channels + visual channels) into one big multi‑channel tensor, which you then feed into the mask‑estimation network.
+
+In short, a “channel” is just one slice of a multi‑slice signal—whether that slice is one microphone’s waveform or one learned feature map in your neural net.
 
 
-
-
-
-
-
-Ask ChatGPT
