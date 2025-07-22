@@ -21,3 +21,4 @@ Welcome to **sound-processing-hub**! Click any module to jump to its dedicated p
 12. [Module 11: Learned Representations & Deep Features](Module-11-Learned-Representations-and-Deep-Features)  
 13. [Module 12: Advanced Modeling Strategies](Module-12-Advanced-Modeling-Strategies)  
 14. [Module 13: Evaluation, Deployment & Best Practices](Module-13-Evaluation-Deployment-and-Best-Practices)  
+15. [Audio-Visual Speech Enhancement and Separation](Audio-Visual Speech Enhancement and Separation)
