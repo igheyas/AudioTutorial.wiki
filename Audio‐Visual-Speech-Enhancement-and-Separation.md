@@ -280,4 +280,34 @@ You concatenate all those channels together (audio channels + visual channels) i
 
 In short, a “channel” is just one slice of a multi‑slice signal—whether that slice is one microphone’s waveform or one learned feature map in your neural net.
 
+---
+Not at all – in this context “audio channels” aren’t extra microphones or sensors, they’re the individual feature‑maps your neural network produces when it processes the spectrogram. Here’s how it all fits together:
+
+Raw sensor channels vs. feature‑map channels
+
+Raw sensor channels would be the physical microphones: mono = 1, stereo = 2, or a mic array = 4, 8, etc.
+
+Feature‑map channels are the outputs of your convolutional layers. When you feed a spectrogram into a Conv2D layer, you ask it to learn, say, 32 different “filters” or patterns. Each filter produces one output map—so you end up with 32 channels of size (frequency × time). Those are the “audio channels” we’ve been talking about.
+
+Video encoder
+
+Yes, it’s a small CNN: typically a few 3D‑convolutional layers that look across both space (the mouth region) and time (a handful of consecutive frames) to distil lip‑movement features.
+
+Audio encoder
+
+Also a CNN. After you compute the STFT spectrogram (which turns your raw waveform into a 2D image of frequency vs. time), you feed that image into a stack of 2D convolutional layers.
+
+What algorithm? You’re using a standard convolutional neural network over spectrogram “images.” Convolutional filters learn to detect speech‑like structures (formant bands, harmonic patterns) and suppress noise patterns. In more advanced designs you might swap in things like Temporal Convolutional Networks (TCNs) or learnable filterbanks (e.g. SincNet), but the core idea is the same: treat the spectrogram as an image and let a small CNN extract a set of feature‑map channels for you.
+
+So in our pipeline:
+
+Take the STFT spectrogram (one “image,” possibly split into real/imaginary channels).
+
+Apply a 2D CNN → you get N audio‑feature channels.
+
+Take your stacked mouth frames, run them through a 3D CNN → you get M visual‑feature channels (broadcast over time/frequency).
+
+Concatenate those feature‑map channels along the channel axis and send the result into your mask‑estimation network.
+
+---
 
