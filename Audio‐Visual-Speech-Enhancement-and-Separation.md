@@ -311,3 +311,26 @@ Concatenate those feature‑map channels along the channel axis and send the res
 
 ---
 
+# Flower and TensorFlow Federated
+Flower and TensorFlow Federated (TFF) are both software frameworks that make it easy to set up and run federated learning experiments, but with different ecosystems:
+
+## Flower
+
+- An open‑source, framework‑agnostic FL platform (in Python) that lets you plug in PyTorch, TensorFlow, JAX, or other ML libraries on the client side.
+
+- You write a small “client” class that knows how to fetch model parameters, train locally on its own data, and report updates back to the server; and you write a “server” spec that decides how to aggregate those updates.
+
+- Flower handles communication, orchestration of rounds, client selection, timeouts, etc.
+
+##  TensorFlow Federated (TFF)
+
+Google’s open‑source FL library built on TensorFlow.
+
+Provides a higher‑level API in which you describe your local training and evaluation computations in TensorFlow, and TFF automatically wraps them into a federated algorithm.
+
+- TFF offers both simulation (all clients on one machine) and—less commonly—hooks for real‑world deployment.
+
+# What is FedAvg?
+<img width="1724" height="644" alt="image" src="https://github.com/user-attachments/assets/91e555b6-a698-413c-ad34-fd7a73e45b5c" />
+<img width="1340" height="426" alt="image" src="https://github.com/user-attachments/assets/c5182419-6d0b-4739-8ec7-9024631cb52e" />
+<img width="1646" height="380" alt="image" src="https://github.com/user-attachments/assets/b90432ba-0777-4c6c-8d75-9dd8eeaa3607" />
