@@ -13,13 +13,13 @@ So now, what do you think happens if you mix two sounds into an LTI system?
 ![image](https://github.com/user-attachments/assets/11e63972-9250-4d4c-a703-285240753902)
 ![image](https://github.com/user-attachments/assets/073e9588-7c0e-452e-83bb-d92ec062d448)
 ![image](https://github.com/user-attachments/assets/19ab9dc9-999b-47f4-86a0-e66549467037)
-aaaaaaaaaaaaaaaaaaaaaaaa
+
 ![image](https://github.com/user-attachments/assets/7bb04fab-cc38-421f-801f-b033533e010a)
 ![image](https://github.com/user-attachments/assets/6abb9b4b-16ee-4774-9a8d-c8349b5de00e)
 ![image](https://github.com/user-attachments/assets/d17e6c64-6238-4275-b3ac-73529d09f773)
-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
 ![image](https://github.com/user-attachments/assets/99d59862-08ae-435d-91ad-1753470c26b1)
-ccccccccccccccc
+
 ![image](https://github.com/user-attachments/assets/52fe41a9-9352-498a-bb91-69cc44f3e054)
 
 **Summary**
@@ -31,14 +31,17 @@ ccccccccccccccc
 
 ![image](https://github.com/user-attachments/assets/331aba38-5f45-49b0-bf34-58d71c69b73d)
 ![image](https://github.com/user-attachments/assets/85068209-07b7-4b50-bfd7-ee70d89d0ef0)
-vvvvvvvvvvvvvvvvvvvvvvv
+
 ![image](https://github.com/user-attachments/assets/c09c7efc-83ab-410d-b806-277bc8534289)
 ![image](https://github.com/user-attachments/assets/354b0b3b-5eec-4b89-a4f5-8f9118456fa6)
-uuuuuuuuuuuuuuuuuuuuuuuu
+
 ![image](https://github.com/user-attachments/assets/b87c183f-42ea-46ca-873a-47f60ea4cf38)
-qqqqqqqqqqqqqqqqqqqqq
+<img width="1544" height="734" alt="image" src="https://github.com/user-attachments/assets/3c4bfc85-83fb-4f57-90c6-8ba2281b04df" />
+<img width="1590" height="832" alt="image" src="https://github.com/user-attachments/assets/367e3061-63fd-4b45-bacb-fff24b7df975" />
+
+
 ![image](https://github.com/user-attachments/assets/6c04c74f-866c-4e13-95ef-2bf530620bb4)
-ppppppppppppppppppppppppppp
+
 ![image](https://github.com/user-attachments/assets/f957a184-dd33-4cb1-8bc2-5ca6b18c6643)
 ![image](https://github.com/user-attachments/assets/6d606052-e79f-43ad-8653-933d3e80aeeb)
 
@@ -65,5 +68,4 @@ ppppppppppppppppppppppppppp
 **Summary**
 ![image](https://github.com/user-attachments/assets/be590008-5ede-4b53-8815-2aaa48f32bb3)
 
-<img width="1680" height="750" alt="image" src="https://github.com/user-attachments/assets/8b0ec76e-9803-40ce-9f17-b8b1dcbb2328" />
-<img width="1722" height="884" alt="image" src="https://github.com/user-attachments/assets/9c4cc828-7976-4200-807f-f7a28d383221" />
+
