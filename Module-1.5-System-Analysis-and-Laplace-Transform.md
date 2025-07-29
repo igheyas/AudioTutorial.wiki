@@ -57,3 +57,6 @@ So now, what do you think happens if you mix two sounds into an LTI system?
 ![image](https://github.com/user-attachments/assets/e5527ace-4f63-4414-833a-a1534f93c06f)
 **Summary**
 ![image](https://github.com/user-attachments/assets/be590008-5ede-4b53-8815-2aaa48f32bb3)
+
+<img width="1680" height="750" alt="image" src="https://github.com/user-attachments/assets/8b0ec76e-9803-40ce-9f17-b8b1dcbb2328" />
+<img width="1722" height="884" alt="image" src="https://github.com/user-attachments/assets/9c4cc828-7976-4200-807f-f7a28d383221" />
