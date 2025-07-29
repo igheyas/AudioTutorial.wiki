@@ -19,3 +19,4 @@
 [For more information about the quantisation, please visit the link](https://github.com/igheyas/AudioTutorial/wiki/Quantisation)
 ![image](https://github.com/user-attachments/assets/1a0887fe-3523-4a25-bafa-df76b2ba4c22)
 
+<img width="1156" height="718" alt="image" src="https://github.com/user-attachments/assets/d0dd723a-a515-4804-b9e3-8528567afeb8" />
