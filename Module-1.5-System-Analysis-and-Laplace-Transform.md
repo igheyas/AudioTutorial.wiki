@@ -1,3 +1,13 @@
+LTI stands for Linear Time-Invariant. In sound/audio:
+
+Linear → If you double the sound going in, what happens to the output?
+
+Time-Invariant → If you play the same sound later, does the system act the same?
+
+The example says: an echo machine that always gives the same echo pattern and same loudness rules — no matter when or what you put in.
+
+So now, what do you think happens if you mix two sounds into an LTI system?
+
 ![image](https://github.com/user-attachments/assets/fc4d3b32-de6d-4d4f-a711-566157b5324e)
 ![image](https://github.com/user-attachments/assets/ad3141ec-f80d-43d2-bb12-729a4ef8ff05)
 ![image](https://github.com/user-attachments/assets/11e63972-9250-4d4c-a703-285240753902)
